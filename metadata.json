@@ -1,0 +1,6 @@
+{
+  "name": "JAB Staff",
+  "description": "Offline-first workforce, GPS shift attendance, duty scheduling, payroll, PDF payslip, fleet KM, and complaint management app for JAB Cleaning Service LLC (UAE).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Trusted administrator membership document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the granted administrator." },
+        "email": { "type": "string", "description": "Verified email address of the administrator." },
+        "grantedBy": { "type": "string", "description": "UID of the admin who granted access." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "email", "grantedBy", "createdAt"]
+    },
+    "EmployeeProfile": {
+      "title": "EmployeeProfile",
+      "description": "Employee profile, RBAC role, payroll configuration, and device trust record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "employeeCode": { "type": "string", "description": "Unique employee ID such as EMP-001." },
+        "fullName": { "type": "string", "description": "Employee full name." },
+        "email": { "type": "string", "description": "Employee email address." },
+        "phone": { "type": "string", "description": "Optional UAE contact phone number." },
+        "role": { "type": "string", "enum": ["SUPER_ADMIN", "HR_ADMIN", "ACCOUNTS_ADMIN", "SUPERVISOR", "CLEANER", "DRIVER"] },
+        "department": { "type": "string", "description": "Operational department or team name." },
+        "active": { "type": "boolean", "description": "Whether the employee account is currently active." },
+        "supervisorId": { "type": "string", "description": "Optional UID of assigned supervisor." },
+        "assignedVehicleId": { "type": "string", "description": "Optional assigned fleet vehicle ID." },
+        "basicSalaryAed": { "type": "number", "description": "Fixed monthly basic salary in AED." },
+        "overtimeRateAed": { "type": "number", "description": "Hourly overtime rate in AED." },
+        "trustedDeviceId": { "type": "string", "description": "Optional trusted device identifier for offline access." },
+        "offlineExpiryDays": { "type": "integer", "description": "Admin-configured offline access expiry in days." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "employeeCode", "fullName", "email", "role", "department", "active", "basicSalaryAed", "overtimeRateAed", "offlineExpiryDays", "createdAt", "updatedAt"]
+    },
+    "ShiftRecord": {
+      "title": "ShiftRecord",
+      "description": "GPS-verified swipe attendance shift record with offline sync metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "employeeCode": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "supervisorId": { "type": "string" },
+        "scheduleId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "propertyLocation": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "dutyDate": { "type": "string" },
+        "startTimeMillis": { "type": "integer" },
+        "endTimeMillis": { "type": "integer" },
+        "breakMinutes": { "type": "integer" },
+        "totalMinutes": { "type": "integer" },
+        "overtimeMinutes": { "type": "integer" },
+        "overtimeApproved": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE", "COMPLETED", "FLAGGED", "CORRECTION_PENDING", "ABSENT"] },
+        "startLat": { "type": "number" },
+        "startLng": { "type": "number" },
+        "startAccuracy": { "type": "number" },
+        "endLat": { "type": "number" },
+        "endLng": { "type": "number" },
+        "endAccuracy": { "type": "number" },
+        "deviceId": { "type": "string" },
+        "createdOnline": { "type": "boolean" },
+        "locationWarning": { "type": "boolean" },
+        "correctionReason": { "type": "string" },
+        "correctedBy": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "employeeCode", "employeeName", "clientName", "propertyLocation", "unitNumber", "dutyDate", "startTimeMillis", "breakMinutes", "totalMinutes", "overtimeMinutes", "overtimeApproved", "status", "startLat", "startLng", "startAccuracy", "deviceId", "createdOnline", "locationWarning", "transactionId", "createdAt", "updatedAt"]
+    },
+    "DutySchedule": {
+      "title": "DutySchedule",
+      "description": "Published cleaning and driving duty schedule assigned to staff.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string" },
+        "propertyLocation": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "dutyDate": { "type": "string" },
+        "startTime": { "type": "string" },
+        "endTime": { "type": "string" },
+        "assignedUserIds": { "type": "array" },
+        "assignedNamesSummary": { "type": "string" },
+        "supervisorId": { "type": "string" },
+        "supervisorName": { "type": "string" },
+        "supervisorPhone": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "specialInstructions": { "type": "string" },
+        "targetLat": { "type": "number" },
+        "targetLng": { "type": "number" },
+        "geofenceRadiusMeters": { "type": "integer" },
+        "status": { "type": "string", "enum": ["PUBLISHED", "CANCELLED", "COMPLETED"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientName", "propertyLocation", "unitNumber", "dutyDate", "startTime", "endTime", "assignedUserIds", "assignedNamesSummary", "supervisorId", "supervisorName", "supervisorPhone", "specialInstructions", "targetLat", "targetLng", "geofenceRadiusMeters", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ComplaintReport": {
+      "title": "ComplaintReport",
+      "description": "Customer complaint or property damage report with offline photo queue support.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "supervisorId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "propertyLocation": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "photoUrls": { "type": "array" },
+        "reportedAtMillis": { "type": "integer" },
+        "gpsLat": { "type": "number" },
+        "gpsLng": { "type": "number" },
+        "status": { "type": "string", "enum": ["PENDING", "UNDER_INVESTIGATION", "RESOLVED"] },
+        "assignedSupervisorName": { "type": "string" },
+        "internalComments": { "type": "string" },
+        "investigationResult": { "type": "string" },
+        "createdOnline": { "type": "boolean" },
+        "transactionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employeeCode", "employeeName", "clientName", "propertyLocation", "unitNumber", "category", "description", "photoUrls", "reportedAtMillis", "status", "createdOnline", "transactionId", "createdAt", "updatedAt"]
+    },
+    "VehicleLog": {
+      "title": "VehicleLog",
+      "description": "Driver shift, odometer KM tracking, fuel expenses, and vehicle maintenance/damage logs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "driverName": { "type": "string" },
+        "vehicleReg": { "type": "string" },
+        "vehicleDetails": { "type": "string" },
+        "dutyDate": { "type": "string" },
+        "startKm": { "type": "integer" },
+        "endKm": { "type": "integer" },
+        "totalKm": { "type": "integer" },
+        "fuelExpenseAed": { "type": "number" },
+        "odometerWarning": { "type": "boolean" },
+        "overrideApproved": { "type": "boolean" },
+        "damageNotes": { "type": "string" },
+        "maintenanceNotes": { "type": "string" },
+        "startLat": { "type": "number" },
+        "startLng": { "type": "number" },
+        "endLat": { "type": "number" },
+        "endLng": { "type": "number" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED", "FLAGGED"] },
+        "createdOnline": { "type": "boolean" },
+        "transactionId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employeeCode", "driverName", "vehicleReg", "vehicleDetails", "dutyDate", "startKm", "totalKm", "fuelExpenseAed", "odometerWarning", "overrideApproved", "status", "createdOnline", "transactionId", "createdAt", "updatedAt"]
+    },
+    "PayslipRecord": {
+      "title": "PayslipRecord",
+      "description": "UAE monthly payroll calculation and downloadable PDF salary slip metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "designation": { "type": "string" },
+        "periodLabel": { "type": "string" },
+        "periodKey": { "type": "string" },
+        "basicSalaryAed": { "type": "number" },
+        "approvedOvertimeHours": { "type": "number" },
+        "overtimeRateAed": { "type": "number" },
+        "overtimeAmountAed": { "type": "number" },
+        "bonusAed": { "type": "number" },
+        "deductionsAed": { "type": "number" },
+        "totalPayableAed": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["DRAFT", "READY_FOR_PAYMENT", "PAID"] },
+        "locked": { "type": "boolean" },
+        "overtimeRuleName": { "type": "string" },
+        "workingDays": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employeeCode", "employeeName", "designation", "periodLabel", "periodKey", "basicSalaryAed", "approvedOvertimeHours", "overtimeRateAed", "overtimeAmountAed", "bonusAed", "deductionsAed", "totalPayableAed", "paymentStatus", "locked", "overtimeRuleName", "workingDays", "createdAt", "updatedAt"]
+    },
+    "EmployeeDocument": {
+      "title": "EmployeeDocument",
+      "description": "Secure employee identity and UAE compliance document metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "employeeCode": { "type": "string" },
+        "employeeName": { "type": "string" },
+        "docType": { "type": "string", "enum": ["PASSPORT", "UAE_VISA", "EMIRATES_ID", "LABOUR_CONTRACT", "OTHER"] },
+        "title": { "type": "string" },
+        "documentNumber": { "type": "string" },
+        "expiryDateIso": { "type": "string" },
+        "fileUriOrSummary": { "type": "string" },
+        "encryptedRef": { "type": "string" },
+        "downloadPermitted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employeeCode", "employeeName", "docType", "title", "documentNumber", "expiryDateIso", "fileUriOrSummary", "encryptedRef", "downloadPermitted", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Company or team announcement with WhatsApp broadcast support.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "audienceRole": { "type": "string" },
+        "targetUids": { "type": "array" },
+        "supervisorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "whatsappFormatted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "audienceRole", "targetUids", "authorName", "authorUid", "whatsappFormatted", "createdAt", "updatedAt"]
+    },
+    "ClientRecord": {
+      "title": "ClientRecord",
+      "description": "Customer account managed by JAB Cleaning Service LLC.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "area": { "type": "string" },
+        "active": { "type": "boolean" },
+        "allowedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "contactPhone", "area", "active", "allowedUids", "createdAt", "updatedAt"]
+    },
+    "PropertyRecord": {
+      "title": "PropertyRecord",
+      "description": "Client property address, apartment/villa prefix, and geofence coordinates.",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "name": { "type": "string" },
+        "locationArea": { "type": "string" },
+        "unitPrefix": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "geofenceRadiusMeters": { "type": "integer" },
+        "allowedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "clientName", "name", "locationArea", "unitPrefix", "latitude", "longitude", "geofenceRadiusMeters", "allowedUids", "createdAt", "updatedAt"]
+    },
+    "VehicleRecord": {
+      "title": "VehicleRecord",
+      "description": "Company vehicle registration, driver assignment, and odometer state.",
+      "type": "object",
+      "properties": {
+        "registration": { "type": "string" },
+        "modelDetails": { "type": "string" },
+        "assignedDriverUid": { "type": "string" },
+        "assignedDriverName": { "type": "string" },
+        "currentOdometerKm": { "type": "integer" },
+        "maintenanceStatus": { "type": "string" },
+        "allowedUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["registration", "modelDetails", "assignedDriverUid", "assignedDriverName", "currentOdometerKm", "maintenanceStatus", "allowedUids", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable security and payroll/document audit trail.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorRole": { "type": "string" },
+        "action": { "type": "string" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "actorRole", "action", "targetType", "targetId", "details", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Admin role grants verified on server."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/EmployeeProfile" },
+      "description": "Employee accounts and role metadata."
+    },
+    "/shifts/{shiftId}": {
+      "schema": { "$ref": "#/entities/ShiftRecord" },
+      "description": "Swipe and GPS shift attendance records."
+    },
+    "/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/DutySchedule" },
+      "description": "Daily and weekly duty schedules."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/ComplaintReport" },
+      "description": "Customer complaints and property damage reports."
+    },
+    "/vehicle_logs/{logId}": {
+      "schema": { "$ref": "#/entities/VehicleLog" },
+      "description": "Driver odometer KM and fuel/damage logs."
+    },
+    "/payslips/{payslipId}": {
+      "schema": { "$ref": "#/entities/PayslipRecord" },
+      "description": "Monthly AED salary and overtime payslips."
+    },
+    "/documents/{docId}": {
+      "schema": { "$ref": "#/entities/EmployeeDocument" },
+      "description": "Employee passport, UAE visa, Emirates ID, and labour contract records."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Company and team announcements."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/ClientRecord" },
+      "description": "Client directory."
+    },
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/PropertyRecord" },
+      "description": "Client properties and geofence locations."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/VehicleRecord" },
+      "description": "Company vehicles and assignments."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit logs."
+    }
+  }
+}
